@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2650"/>
+      <stop offset="1" stop-color="#0d1430"/>
+    </linearGradient>
+    <linearGradient id="crust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4c57e"/>
+      <stop offset="0.45" stop-color="#dc9c4c"/>
+      <stop offset="1" stop-color="#9c5c24"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.18"/>
+    </linearGradient>
+    <clipPath id="flag">
+      <path d="M255 60 C300 42 352 80 418 60 L418 160 C352 180 300 142 255 160 Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- shadow -->
+  <ellipse cx="262" cy="448" rx="180" ry="16" fill="#000" opacity="0.28"/>
+
+  <!-- flag pole, planted in the bread (drawn first so the baguette hides its foot) -->
+  <rect x="248" y="56" width="8" height="240" rx="4" fill="#7a4a22"/>
+  <circle cx="252" cy="54" r="9" fill="#f4c57e"/>
+
+  <!-- baguette -->
+  <g transform="translate(256 300) rotate(28)">
+    <rect x="-200" y="-46" width="400" height="92" rx="46" fill="url(#crust)"/>
+    <rect x="-186" y="-38" width="372" height="22" rx="11" fill="#fff" opacity="0.16"/>
+    <g fill="#f8dfab" stroke="#b47130" stroke-width="3">
+      <ellipse cx="-130" cy="-4" rx="30" ry="10" transform="rotate(-22 -130 -4)"/>
+      <ellipse cx="-65" cy="-4" rx="30" ry="10" transform="rotate(-22 -65 -4)"/>
+      <ellipse cx="0" cy="-4" rx="30" ry="10" transform="rotate(-22 0 -4)"/>
+      <ellipse cx="65" cy="-4" rx="30" ry="10" transform="rotate(-22 65 -4)"/>
+      <ellipse cx="130" cy="-4" rx="30" ry="10" transform="rotate(-22 130 -4)"/>
+    </g>
+  </g>
+
+  <!-- French flag -->
+  <g clip-path="url(#flag)">
+    <rect x="255" y="30" width="55" height="160" fill="#0055a4"/>
+    <rect x="309" y="30" width="56" height="160" fill="#ffffff"/>
+    <rect x="364" y="30" width="56" height="160" fill="#ef4135"/>
+    <path d="M255 60 C300 42 352 80 418 60 L418 160 C352 180 300 142 255 160 Z" fill="url(#fold)"/>
+  </g>
+</svg>

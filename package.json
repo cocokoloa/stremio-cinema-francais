@@ -1,7 +1,7 @@
 {
   "name": "stremio-cinema-francais",
-  "version": "1.0.0",
-  "description": "Stremio catalog addon: French-language films and series (TMDB)",
+  "version": "1.1.0",
+  "description": "Addon Stremio : films et séries en langue originale française (TMDB) / French-language films and series",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

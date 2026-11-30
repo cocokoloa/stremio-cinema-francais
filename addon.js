@@ -50,6 +50,7 @@ const manifest = {
 	id: 'community.cinema-francais',
 	version: pkg.version,
 	name: 'Cinéma Français',
+	logo: 'https://raw.githubusercontent.com/cocokoloa/stremio-cinema-francais/main/logo.png',
 	description: 'Films et séries français (langue originale française) : populaires, nouveautés, mieux notés, par genre. '
 		+ 'French-language films and series catalogs, powered by TMDB. Catalog only: streams come from your other addons.',
 	resources: ['catalog'],

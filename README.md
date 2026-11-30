@@ -1,62 +1,67 @@
-# Cinéma Français — Stremio addon
+<p align="center"><img src="logo.png" width="140" alt="Logo Cinéma Français : une baguette avec un drapeau français"></p>
 
-Catalog addon for Stremio that lists **French-language films and series** (original language French: France, Belgium, Québec, Switzerland…), using TMDB data.
+# Cinéma Français — addon Stremio
 
-It is a catalog-only addon. It adds rows and filters to Stremio and does not supply video. Titles use IMDb ids, so Stremio opens the normal detail page and plays from whatever stream addons or services you already have.
+**Français** · [English](README.en.md)
 
-| Catalog | Type | Extras |
+Addon de catalogue pour Stremio qui rassemble les **films et séries en langue originale française** (France, Belgique, Québec, Suisse…), à partir des données de TMDB.
+
+C'est un addon de catalogue uniquement : il ajoute des rangées et des filtres dans Stremio, sans fournir de vidéo. Les titres utilisent les identifiants IMDb, donc Stremio ouvre la fiche habituelle et lit le contenu via les addons de streaming ou les services que vous avez déjà.
+
+| Catalogue | Type | Options |
 |---|---|---|
-| Films français – Populaires | movie | genre, search |
-| Films français – Nouveautés | movie | genre |
-| Films français – Les mieux notés | movie | genre |
-| Séries françaises – Populaires | series | genre, search |
-| Séries françaises – Les mieux notées | series | genre |
+| Films français – Populaires | film | genre, recherche |
+| Films français – Nouveautés | film | genre |
+| Films français – Les mieux notés | film | genre |
+| Séries françaises – Populaires | série | genre, recherche |
+| Séries françaises – Les mieux notées | série | genre |
 
-## 1. Run it locally
+## 1. Le lancer sur son ordinateur
 
-1. Get a free TMDB key: create an account at themoviedb.org, then go to Settings → API. Either the v3 key or the v4 read token works.
-2. Copy `.env.example` to `.env` and paste the key after `TMDB_API_KEY=`.
-3. Install and test:
+1. Obtenez une clé TMDB gratuite : créez un compte sur themoviedb.org, puis allez dans Paramètres → API. La clé v3 comme le jeton v4 fonctionnent.
+2. Copiez `.env.example` en `.env` et collez la clé après `TMDB_API_KEY=`.
+3. Installez et testez :
    ```
    npm install
-   npm run check   # smoke test: every catalog should print OK
+   npm run check   # test rapide : chaque catalogue doit afficher OK
    npm start       # http://127.0.0.1:7000/manifest.json
    ```
 
-## 2. Add it to your Stremio
+## 2. L'ajouter à son Stremio
 
-In the Stremio desktop app, open **Addons**, paste `http://127.0.0.1:7000/manifest.json` into the search/URL box, and click **Install**. The French rows appear on the Board and in Discover.
+Dans l'application Stremio sur ordinateur, ouvrez **Addons**, collez `http://127.0.0.1:7000/manifest.json` dans la barre de recherche et cliquez sur **Installer**. Les rangées françaises apparaissent sur l'accueil et dans Découvrir.
 
-The local URL only works on this PC while `npm start` is running. For your phone, TV or friends, deploy it (next step).
+L'adresse locale ne fonctionne que sur ce PC, tant que `npm start` tourne. Pour votre téléphone, votre TV ou vos amis, mettez l'addon en ligne (étape suivante).
 
-## 3. Deploy it for free (BeamUp, Stremio's own hosting)
+## 3. Le mettre en ligne gratuitement (BeamUp, l'hébergement de Stremio)
 
-Requirements: a GitHub account with an SSH key added to it.
+Il faut un compte GitHub avec une clé SSH.
 
 ```
 npm install -g beamup-cli
-cd Stremio-French-Addon
-git init && git add . && git commit -m "Cinéma Français addon"
-beamup                                   # first run asks for the host and your GitHub username, then deploys
-beamup secrets TMDB_API_KEY <your-key>   # the key is set on the server, not committed
+cd stremio-cinema-francais
+beamup                                   # la première fois, il demande l'hôte et votre nom GitHub, puis déploie
+beamup secrets TMDB_API_KEY <votre-clé>  # la clé est stockée sur le serveur, jamais dans le code
 ```
 
-BeamUp prints a URL such as `https://xxxxxxxx-cinema-francais.baby-beamup.club`. Your addon is at `<that URL>/manifest.json`. To update it later, commit and run `beamup` again (or `git push beamup master`).
+BeamUp affiche une adresse du type `https://xxxxxxxx-cinema-francais.baby-beamup.club`. L'addon est à `<cette adresse>/manifest.json`. Pour le mettre à jour, faites un commit puis relancez `beamup` (ou `git push beamup main`).
 
-Alternatives: Render.com or Koyeb. Create a web service from the GitHub repo, set the start command to `npm start`, and add `TMDB_API_KEY` as an environment variable.
+Autres options : Render.com ou Koyeb. Créez un service web depuis le dépôt GitHub, avec `npm start` comme commande de démarrage, et ajoutez `TMDB_API_KEY` comme variable d'environnement.
 
-## 4. Share it
+## 4. Le partager
 
-- **Friends:** send them `stremio://<host>/manifest.json`, which opens Stremio straight to the install screen, or the `https://<host>/manifest.json` link to paste into Addons.
-- **Public listing:** submit the manifest URL once. Either use the web form at <https://stremio.github.io/stremio-publish-addon/>, or run:
+- **Entre amis :** envoyez-leur `stremio://<hôte>/manifest.json`, qui ouvre directement l'écran d'installation de Stremio, ou le lien `https://<hôte>/manifest.json` à coller dans Addons.
+- **Liste publique :** soumettez l'adresse du manifest une seule fois. Utilisez le formulaire <https://stremio.github.io/stremio-publish-addon/>, ou lancez :
   ```
-  PUBLISH_URL=https://<host>/manifest.json node server.js
+  PUBLISH_URL=https://<hôte>/manifest.json node server.js
   ```
-  The addon then appears under **Community Addons** in Stremio for everyone.
+  L'addon apparaît alors dans les **Addons communautaires** de Stremio, pour tout le monde.
 
-## How it works
+## Comment ça marche
 
-- `addon.js`: the manifest plus the catalog handler. It calls TMDB discover with `with_original_language=fr` and `language=fr-FR`, looks up each title's IMDb id, and returns 100 items per page.
-- `tmdb.js`: the TMDB client. It retries on rate limits, caches IMDb ids in memory, and caps requests at 10 in parallel.
-- `server.js`: the HTTP server, with an optional `publishToCentral`.
-- Responses are cached for 6 h, both in memory and through `Cache-Control`.
+- `addon.js` : le manifest et le gestionnaire de catalogues. Il interroge TMDB discover avec `with_original_language=fr` et `language=fr-FR`, récupère l'identifiant IMDb de chaque titre et renvoie 100 titres par page.
+- `tmdb.js` : le client TMDB. Il réessaie en cas de limite de requêtes, garde les identifiants IMDb en mémoire et limite à 10 requêtes en parallèle.
+- `server.js` : le serveur HTTP, avec `publishToCentral` en option.
+- Les réponses sont mises en cache 6 h, en mémoire et via `Cache-Control`.
+
+Données fournies par [TMDB](https://www.themoviedb.org/). Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB.
