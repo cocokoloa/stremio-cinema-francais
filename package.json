@@ -1,0 +1,22 @@
+{
+  "name": "stremio-cinema-francais",
+  "version": "1.0.0",
+  "description": "Stremio catalog addon: French-language films and series (TMDB)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node check.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "stremio-addon-sdk": "^1.6.10"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true
+}
